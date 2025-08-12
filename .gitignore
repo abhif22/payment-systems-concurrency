@@ -1,0 +1,76 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Java / Maven / Gradle build outputs
+target/
+build/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+.vscode/
+*.class
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Spring Boot DevTools restart files
+.restart
+
+# Environment files (if you have secrets)
+.env
+*.env
+
+# Docker volumes (data directories for DB, Redis, etc.)
+pgdata/
+redisdata/
+postgres_data/
+redis_data/
+pgadmindata/
+
+# Docker container files, if any local ones
+*.pid
+*.sock
+
+# Temporary files
+*.tmp
+*.bak
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
