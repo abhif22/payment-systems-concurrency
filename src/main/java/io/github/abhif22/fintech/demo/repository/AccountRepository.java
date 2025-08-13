@@ -12,6 +12,18 @@ import jakarta.persistence.LockModeType;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {
 
+    /*
+     * The way PESSIMISTIC_WRITE works under the hood is by using FOR UPDATE
+     * Statement to lock that individual row
+     * 
+     * SELECT available_seats from concerts WHERE concert_id='theWeeknd' FOR UPDATE;
+     * 
+     * UPDATE available_seats = available_seats-1 WHERE concert_id='theWeeknd';
+     * 
+     * INSERT INTO TICKETS
+     * 
+     */
+
     // For pessimistic locking
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM Account a WHERE a.id = :id")
