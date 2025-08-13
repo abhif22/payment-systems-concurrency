@@ -22,8 +22,11 @@ public class TransferServicePessimistic {
      * deadlocks.
      * This method assumes the accountRepository.findByIdForUpdate(...) returns
      * Optional<Account>.
+     * Ensure transaction timeout to avoid long locks
+     * We can set db-level isolation to SERIALIZABLE if needed, but it may
+     * impact performance.
      */
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(rollbackFor = Exception.class, timeout = 10)
     public void transfer(Long fromId, Long toId, BigDecimal amount, String targetCurrencyCode) {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Transfer amount must be positive");
